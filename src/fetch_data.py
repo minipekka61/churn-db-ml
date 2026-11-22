@@ -3,7 +3,7 @@ from sqlalchemy import create_engine
 
 engine = create_engine("postgresql+psycopg2://churn_user:churn_pass@localhost:5432/churn_db")
 
-query = """
+QUERY = """
 SELECT c.customer_id, c.gender, c.age, c.under_30, c.senior_citizen, c.married,
        c.dependents, c.number_of_dependents, c.referred_a_friend,
        c.number_of_referrals, c.tenure_months, c.quarter,
@@ -21,7 +21,11 @@ JOIN services s  ON s.customer_id = c.customer_id
 JOIN contracts k ON k.customer_id = c.customer_id
 """
 
-df = pd.read_sql(query, engine)
-print(df.shape)
-print(df.isna().sum()[lambda x: x > 0])
-print(df["churn_label"].value_counts())
+def load_from_db():
+    return pd.read_sql(QUERY, engine)
+
+if __name__ == "__main__":
+    df = load_from_db()
+    print(df.shape)
+    print(df.isna().sum()[lambda x: x > 0])
+    print(df["churn_label"].value_counts())
