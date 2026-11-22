@@ -8,7 +8,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 # Veriyi hazırla
 # Not: prepare_data()'nın şu sırayla 6 değer döndürdüğü varsayılmıştır:
 # X_train, X_test, y_train, y_test, ids_train, ids_test
-# fonksiyonda sıra farklıysa yalnızca bu satırı düzelt.
+# Sizin fonksiyonunuzda sıra farklıysa yalnızca bu satırı düzeltin.
 X_train, X_test, y_train, y_test, ids_train, ids_test = prepare_data()
 
 
@@ -74,3 +74,15 @@ with engine.begin() as conn:
 predictions_df.to_sql("predictions", engine, if_exists="append", index=False)
 
 print(f"\n{len(predictions_df)} tahmin 'predictions' tablosuna yazıldı.")
+
+# ---------------------------------------------------------------------------
+# Logistic Regression özellik ağırlıkları
+# ---------------------------------------------------------------------------
+# 1-2. Ağırlıkları özellik isimleriyle eşleştirip Series yap
+coefs = pd.Series(log_model.coef_[0], index=X_train.columns)
+
+# 3. Mutlak değere göre sırala, işareti koruyarak en büyük 10'u yazdır
+top10 = coefs.sort_values(key=abs, ascending=False).head(10)
+
+print("\nLogistic Regression - mutlak değere göre en etkili 10 özellik:")
+print(top10)
