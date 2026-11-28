@@ -113,4 +113,11 @@ Veri yapısı etkisi (`EXPLAIN ANALYZE`):
 - 3 tablonun `JOIN` ile okunması 8.952 ms, tek geniş tablodan okuma 0.622 ms
 
 ## Sınırlılıklar
-<Buraya kendi cümlelerinizle yazın: veri seti tek bir kaynaktan geliyor, katsayılar nedensellik göstermez, ölçümler küçük veride yapıldı vb.>
+- Veri sadece Kaggle'daki IBM Telco Customer Churn veri setinden alınmıştır. Farklı şirketler veya ülkeler için sonuç vermeyebilir.
+- Veri seti yalnızca belirli bir dönemden olduğu için zamana bağlı değişimler incelenmemiştir. Modeller de gerçek zamanlı olarak güncellenmemektedir.
+- Model testi için veriler yalnızca bir kez %80/%20 olarak ayrılmıştır. Çapraz doğrulama yapılmadığı için sonuçlar değişebilir.
+- Logistic Regression katsayıları churn için neden-sonuç ilişkisi göstermez, sadece değişkenler arasındaki ilişkileri ifade eder.
+- Modeller için kapsamlı hiperparametre denemesi yapılmamıştır.
+- Streamlit arayüzü `predictions` tablosundaki sonuçları gösterir. Yeni müşteri verisi girilerek anlık tahmin yapılmamaktadır.
+- Docker'daki PostgreSQL ve pgAdmin servislerinde örnek kullanıcı adı ve şifre kullanılmıştır. Gerçek bir kullanım için güvenli şifreler ve erişim kontrolleri eklenmelidir.
+- Performans ölçümleri bu bilgisayar ve Docker ortamında yapılmıştır. Farklı bilgisayar veya veri boyutlarında hız değişebilir.
