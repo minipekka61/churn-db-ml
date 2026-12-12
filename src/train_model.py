@@ -1,5 +1,6 @@
 import pandas as pd
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+from db import engine
 from preprocess import prepare_data
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
@@ -41,7 +42,6 @@ rf_pred, rf_proba = evaluate("Random Forest", rf_model)
 # ---------------------------------------------------------------------------
 # Tahminleri veritabanına yaz
 # ---------------------------------------------------------------------------
-engine = create_engine("postgresql+psycopg2://churn_user:churn_pass@localhost:5432/churn_db")
 
 # Etiketleri 'Yes' / 'No' (VARCHAR(3)) formatına çevir.
 # Hem 0/1 hem de zaten 'Yes'/'No' olan etiketlerle çalışır.

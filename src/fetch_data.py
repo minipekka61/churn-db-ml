@@ -1,7 +1,6 @@
 import pandas as pd
-from sqlalchemy import create_engine
+from db import engine
 
-engine = create_engine("postgresql+psycopg2://churn_user:churn_pass@localhost:5432/churn_db")
 
 QUERY = """
 SELECT c.customer_id, c.gender, c.age, c.under_30, c.senior_citizen, c.married,

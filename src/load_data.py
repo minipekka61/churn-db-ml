@@ -1,8 +1,8 @@
 import pandas as pd
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+from db import engine
 
 CSV_PATH = "data/TelcoCustomerChurn.csv"
-engine = create_engine("postgresql+psycopg2://churn_user:churn_pass@localhost:5432/churn_db")
 
 df = pd.read_csv(CSV_PATH)
 
