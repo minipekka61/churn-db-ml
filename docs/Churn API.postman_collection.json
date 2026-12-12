@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "93578f26-20a3-4dcd-be20-82dc81e4536c",
+    "name": "Churn API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60845083",
+    "_collection_link": "https://go.postman.co/collection/60845083-93578f26-20a3-4dcd-be20-82dc81e4536c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Predictions LR",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/predictions?model=logistic_regression&limit=10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "predictions"
+          ],
+          "query": [
+            {
+              "key": "model",
+              "value": "logistic_regression"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Summary RF",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/predictions/summary?model=random_forest",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "predictions",
+            "summary"
+          ],
+          "query": [
+            {
+              "key": "model",
+              "value": "random_forest"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Customer",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/customers/5019-GQVCR",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "customers",
+            "5019-GQVCR"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/metrics",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "metrics"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hata örneği (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/predictions?model=xyz",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "predictions"
+          ],
+          "query": [
+            {
+              "key": "model",
+              "value": "xyz"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
