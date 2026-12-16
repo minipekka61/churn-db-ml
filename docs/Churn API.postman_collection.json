@@ -144,6 +144,91 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Locations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/locations",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "locations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Yeni müşteri ekle (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gender\": \"Female\",\n  \"age\": 34,\n  \"married\": \"Yes\",\n  \"number_of_dependents\": 1,\n  \"number_of_referrals\": 2,\n  \"tenure_months\": 12,\n  \"zip_code\": 90001,\n  \"phone_service\": \"Yes\",\n  \"multiple_lines\": \"No\",\n  \"avg_monthly_long_distance_charges\": 12.5,\n  \"internet_service\": \"Yes\",\n  \"internet_type\": \"Fiber Optic\",\n  \"avg_monthly_gb_download\": 20,\n  \"unlimited_data\": \"Yes\",\n  \"streaming_tv\": \"Yes\",\n  \"offer\": \"Offer E\",\n  \"contract_type\": \"Month-to-Month\",\n  \"paperless_billing\": \"Yes\",\n  \"payment_method\": \"Credit Card\",\n  \"monthly_charge\": 89.9,\n  \"churn_label\": \"No\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/customers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "customers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Yeni müşteri hata örneği (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gender\": \"X\",\n  \"age\": 10,\n  \"internet_service\": \"Yes\",\n  \"monthly_charge\": \"abc\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/customers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "customers"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
